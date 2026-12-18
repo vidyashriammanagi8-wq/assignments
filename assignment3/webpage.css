@@ -9,24 +9,42 @@ body {
     font-family: Arial, sans-serif;
 }
 
+
 nav {
     display: flex;
-    background-color: #12365e;
-    color: white;
+    flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    padding: 12px 7%;
+    background-color: #12365e;
+    color: white;
+    padding: 12px;
+    gap: 12px;
+}
+
+
+nav img {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+
+.logo {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-right: 600px;
 }
 
 .logo h3 {
-    font-size: 18px;
+    font-size: 22px;
 }
 
 .logo h6 {
-    font-size: 10px;
+    font-size: 12px;
     font-weight: normal;
 }
-
 ul {
     list-style-type: none;
     display: flex;
@@ -228,26 +246,3 @@ footer .copyright {
     font-size: 11px;
 }
 
-@media(max-width: 768px) {
-    nav {
-        flex-direction: column;
-        gap: 15px;
-    }
-
-    ul {
-        gap: 12px;
-    }
-
-    .course-container {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .course-card {
-        width: 100%;
-    }
-
-    .container h1 {
-        font-size: 23px;
-    }
-}
