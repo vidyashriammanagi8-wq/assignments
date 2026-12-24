@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Counter Application</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+    <div class="container">
+
+        <div class="col-lg-7 col-md-9 mx-auto mt-5">
+
+            <div class="card shadow border-0 p-4 text-center">
+
+                
+                <h2 class="fw-bold mb-4">
+                    <span class="text-primary">▦</span>
+                    Counter Application
+                </h2>
+
+                
+                <div class="bg-light rounded p-3 mb-4">
+                    <h1 class="display-1 fw-bold text-dark" id="count">
+                        0
+                    </h1>
+                </div>
+
+
+                <div class="d-flex justify-content-center gap-2 flex-wrap">
+
+                    <button class="btn btn-danger btn-lg"
+                        onclick="decrement()">
+                        − Decrement
+                    </button>
+
+                    <button class="btn btn-success btn-lg"
+                        onclick="increment()">
+                        + Increment
+                    </button>
+
+                    <button class="btn btn-secondary btn-lg"
+                        onclick="reset()">
+                        ↻ Reset
+                    </button>
+
+                </div>
+
+                
+                <div class="row g-3 mt-4 text-center">
+
+                    <div class="col-4">
+                        <div class="card shadow-sm h-100 p-2">
+                            <h2 class="text-success fw-bold"
+                                id="positive">0</h2>
+                            <p class="mb-0">Positive Value</p>
+                        </div>
+                    </div>
+
+                    <div class="col-4">
+                        <div class="card shadow-sm h-100 p-2">
+                            <h2 class="text-danger fw-bold"
+                                id="negative">0</h2>
+                            <p class="mb-0">Negative Value</p>
+                        </div>
+                    </div>
+
+                    <div class="col-4">
+                        <div class="card shadow-sm h-100 p-2">
+                            <h2 class="text-dark fw-bold"
+                                id="zero">0</h2>
+                            <p class="mb-0">Zero Value</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    
+    <script>
+
+        let count = 0;
+
+      
+        function increment() {
+            count++;
+            updateCounter();
+        }
+
+        
+        function decrement() {
+            count--;
+            updateCounter();
+        }
+
+        function reset() {
+            count = 0;
+            updateCounter();
+        }
+
+        
+        function updateCounter() {
+
+            let display = document.getElementById("count");
+
+            display.innerHTML = count;
+
+            display.className = "display-1 fw-bold";
+
+            if (count > 0) {
+                display.classList.add("text-success");
+            }
+            else if (count < 0) {
+                display.classList.add("text-danger");
+            }
+            else {
+                display.classList.add("text-dark");
+            }
+
+            
+            document.getElementById("positive").innerHTML =
+                count > 0 ? count : 0;
+
+            document.getElementById("negative").innerHTML =
+                count < 0 ? count : 0;
+
+            document.getElementById("zero").innerHTML =
+                count === 0 ? 0 : 0;
+        }
+
+    </script>
+
+</body>
+</html>
